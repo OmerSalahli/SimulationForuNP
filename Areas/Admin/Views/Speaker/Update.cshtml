@@ -1,0 +1,36 @@
+﻿@model UpdateSpeakerVM
+
+
+
+
+
+
+<form method="post">
+
+    <div class="form-group">
+        <label asp-for="Name">Name</label>
+        <input asp-for=Name class="form-control" placeholder="Enter email">
+        <span asp-validation-for="Name"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="BranchId">Branch</label>
+        <select class="form-control form-control-sm"
+                asp-for="BranchId"
+                asp-items="@(new SelectList(Model.Branches, "Id", "Name"))">
+            <option value="">Change Branch</option>
+        </select>
+        <span asp-validation-for="BranchId"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="ImageFile">Image</label>
+        <label asp-for="ImageFile">Choose Image</label>
+        <input asp-for="ImageFile" class="form-control-file">
+        <span asp-validation-for="Name"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary" asp-action="Create">Submit</button>
+    <button class="btn btn-primary" asp-action="Index">Cancel</button>
+
+</form>
